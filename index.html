@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Meet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Global Scheduling Assistant</p>
+        <h1>Orbit Meet finds the least painful time for everyone.</h1>
+        <p class="hero-text">
+          Pick a few people, compare their local working hours instantly, and get ranked meeting slots that stay fair across regions.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-chip">Timezone-aware</div>
+        <div class="panel-chip">Fairness rotation</div>
+        <div class="panel-chip">AI-ranked slots</div>
+        <div class="signal-board">
+          <div class="signal-ring">
+            <span class="signal-core">24</span>
+            <small>time zones normalized</small>
+          </div>
+          <div class="signal-columns">
+            <div class="signal-card">
+              <strong>Overlap</strong>
+              <span>Instant shared windows</span>
+            </div>
+            <div class="signal-card">
+              <strong>Fairness</strong>
+              <span>Late-night load rotation</span>
+            </div>
+            <div class="signal-card">
+              <strong>Context</strong>
+              <span>Agenda + attendee notes</span>
+            </div>
+          </div>
+        </div>
+        <div class="city-strip" aria-hidden="true">
+          <span>San Francisco</span>
+          <span>Sao Paulo</span>
+          <span>Berlin</span>
+          <span>Dhaka</span>
+          <span>Tokyo</span>
+        </div>
+        <p id="viewerTimezone" class="viewer-zone"></p>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card control-card">
+        <div class="section-head">
+          <h2>Plan a meeting</h2>
+          <p>Select a group and let the engine score the best overlaps.</p>
+        </div>
+
+        <div class="controls-grid">
+          <label class="field">
+            <span>Meeting title</span>
+            <input id="meetingTitle" type="text" value="Global product sync">
+          </label>
+
+          <label class="field">
+            <span>Duration</span>
+            <select id="durationSelect">
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60" selected>60 minutes</option>
+              <option value="90">90 minutes</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Meeting type</span>
+            <select id="meetingType">
+              <option value="focus">Focused decision</option>
+              <option value="handoff">Cross-team handoff</option>
+              <option value="brainstorm">Brainstorm</option>
+              <option value="customer">Customer-facing</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Search horizon</span>
+            <select id="horizonSelect">
+              <option value="3">Next 3 days</option>
+              <option value="5" selected>Next 5 days</option>
+              <option value="7">Next 7 days</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="participants-block">
+          <div class="section-head compact">
+            <h3>Participants</h3>
+            <p>Calendars are mocked in this MVP, but the logic is ready for real availability windows.</p>
+          </div>
+          <div id="participantList" class="participant-list"></div>
+        </div>
+
+        <label class="field agenda-field">
+          <span>Agenda and context</span>
+          <textarea id="agendaInput" rows="4">Review roadmap risks, align launch dependencies, and decide who owns follow-ups.</textarea>
+        </label>
+
+        <div class="action-row">
+          <button id="findSlotsButton" class="primary-btn">Find best meeting times</button>
+          <button id="shareLinkButton" class="ghost-btn">Copy booking link</button>
+        </div>
+      </section>
+
+      <section class="results-layout">
+        <article class="card">
+          <div class="section-head">
+            <h2>Overlap heatmap</h2>
+            <p>Where local working hours line up across the selected participants.</p>
+          </div>
+          <div id="heatmap" class="heatmap"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <h2>Recommended slots</h2>
+            <p>Ranked by availability, comfort, fairness, and meeting intent.</p>
+          </div>
+          <div id="slotResults" class="slot-results"></div>
+        </article>
+      </section>
+
+      <section class="insight-layout">
+        <article class="card">
+          <div class="section-head">
+            <h2>Local-time reminders</h2>
+            <p>Reminder previews are generated in each participant’s timezone.</p>
+          </div>
+          <div id="remindersPanel" class="stack-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <h2>Meeting hub</h2>
+            <p>Lightweight prep context tied to the selected slot.</p>
+          </div>
+          <div id="meetingHub" class="meeting-hub"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <template id="participantTemplate">
+    <label class="participant-pill">
+      <input type="checkbox">
+      <span class="participant-info">
+        <strong></strong>
+        <small></small>
+      </span>
+      <span class="participant-meta"></span>
+    </label>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
